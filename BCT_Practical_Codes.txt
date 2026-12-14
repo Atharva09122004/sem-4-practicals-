@@ -1,0 +1,151 @@
+BCT PRACTICAL CODES
+===================
+
+This file contains the Solidity codes completed for the BCT practicals.
+Each practical is separated with its proper filename and includes comments.
+
+NOTE:
+The MetaMask wallet creation and cryptocurrency transfer practical was
+performed using the MetaMask interface. It does not require a Solidity
+source-code file, so it is not included as a contract below.
+
+
+------------------------------------------------------------
+1. Bank Account Smart Contract
+Suggested filename: BankAccount.sol
+------------------------------------------------------------
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Bank Account Smart Contract
+contract bankexample {
+
+    // Store the balance for each user's wallet address
+    mapping(address => uint256) private balances;
+
+    // Create a new account with zero balance
+    function createAccount() public {
+        balances[msg.sender] = 0;
+    }
+
+    // Deposit an amount into the user's account
+    function deposit(uint256 amount) public {
+        require(amount > 0, "Deposit amount should be more than 0");
+        balances[msg.sender] += amount;
+    }
+
+    // Withdraw an amount from the user's account
+    function withdraw(uint256 amount) public {
+        require(amount > 0, "Withdraw amount should be more than 0");
+        require(balances[msg.sender] >= amount, "Insufficient balance");
+        balances[msg.sender] -= amount;
+    }
+
+    // Display the current user's account balance
+    function getBalance() public view returns (uint256) {
+        return balances[msg.sender];
+    }
+}
+
+
+------------------------------------------------------------
+2. Student Details Smart Contract
+   (Struct, Array, Receive and Fallback)
+Suggested filename: Student.sol
+------------------------------------------------------------
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Student Details Smart Contract
+contract Student {
+
+    // Structure to store student details
+    struct student {
+        uint rollno;
+        string name;
+        uint marks;
+    }
+
+    // Dynamic array to store multiple students
+    student[] public students;
+
+    // Add a new student's details to the array
+    function addStudent(uint r, string memory n, uint m) public {
+        students.push(student(r, n, m));
+    }
+
+    // Get the details of a student using the array index
+    function getStudent(uint i)
+        public
+        view
+        returns (uint, string memory, uint)
+    {
+        student memory s = students[i];
+        return (s.rollno, s.name, s.marks);
+    }
+
+    // Receive Ether when the contract receives an empty-calldata payment
+    receive() external payable {
+    }
+
+    // Fallback function runs for unmatched function calls
+    // It is payable so it can also receive Ether
+    fallback() external payable {
+    }
+}
+
+
+------------------------------------------------------------
+3. Employee Details Smart Contract
+   (Structure)
+Suggested filename: EmployeeData.sol
+------------------------------------------------------------
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+// Employee Details Smart Contract
+contract EmployeeData {
+
+    // Structure to store employee details
+    struct Employee {
+        uint id;
+        string name;
+        uint salary;
+        string joiningDate;
+    }
+
+    // Variable to store one employee's details
+    Employee emp;
+
+    // Store employee details in the structure
+    function setEmployee(
+        uint i,
+        string memory n,
+        uint s,
+        string memory d
+    ) public {
+        emp = Employee(i, n, s, d);
+    }
+
+    // Display the stored employee details
+    function getEmployee()
+        public
+        view
+        returns (uint, string memory, uint, string memory)
+    {
+        return (emp.id, emp.name, emp.salary, emp.joiningDate);
+    }
+}
+
+
+------------------------------------------------------------
+END OF FILE
+------------------------------------------------------------
+
+Practical covered separately:
+4. MetaMask Wallet Creation and Cryptocurrency Transfer
+   - Completed using the MetaMask wallet interface.
+   - No Solidity contract code is required for this practical.
