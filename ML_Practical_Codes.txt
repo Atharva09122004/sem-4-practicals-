@@ -1,0 +1,428 @@
+SPPU LP-III - MACHINE LEARNING PRACTICAL CODES
+================================================
+
+This file contains all FIVE ML programs from the selected LP-III revision set:
+1. Gradient Descent
+2. KNN - Diabetes Dataset
+3. Uber Fare Prediction - Linear Regression + Random Forest
+4. Bank Churn - Neural Network (MLPClassifier)
+5. K-Means - Sales Dataset + Elbow Method
+
+The first two (Gradient Descent and KNN - Diabetes) were already covered.
+The remaining three have been added here as well.
+
+IMPORTANT NOTE ABOUT JUPYTER:
+- Each section marked CELL 1, CELL 2, etc. is a separate Jupyter Notebook cell.
+- Create a new notebook for each practical, or clear the notebook before starting
+  another practical.
+- Run the cells from top to bottom.
+- Keep the required CSV file in the same folder as the notebook, unless you
+  change the file path in pd.read_csv().
+- Install the required libraries only if they are not already installed.
+
+
+============================================================
+PRACTICAL 1: GRADIENT DESCENT
+Suggested notebook filename: Gradient_Descent.ipynb
+Dataset required: None
+============================================================
+
+CELL 1 - Define the function, derivative and run Gradient Descent
+
+def f(x):
+    # Function whose minimum we want to find
+    return (x + 3) ** 2
+
+def df(x):
+    # Derivative of the function
+    return 2 * (x + 3)
+
+# Initial value and learning rate
+x = 2
+lr = 0.1
+
+# Update x for 100 iterations
+for i in range(100):
+    x = x - lr * df(x)
+
+# Display the minimum point
+print("Minimum x:", round(x, 4))
+print("Minimum y:", round(f(x), 4))
+
+
+EXPECTED OUTPUT (approximately):
+Minimum x: -3.0
+Minimum y: 0.0
+
+NOTE:
+The learning rate controls the size of each update.
+Update formula: x = x - learning_rate * derivative.
+
+
+============================================================
+PRACTICAL 2: KNN - DIABETES DATASET
+Suggested notebook filename: KNN_Diabetes.ipynb
+Dataset required: diabetes.csv
+Target column: Outcome
+============================================================
+
+CELL 1 - Import libraries and load the dataset
+
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+from sklearn.metrics import confusion_matrix, accuracy_score
+from sklearn.metrics import precision_score, recall_score
+
+# Load the diabetes dataset
+df = pd.read_csv("diabetes.csv")
+
+# Display first five rows
+df.head()
+
+
+CELL 2 - Separate input and output, split and scale the data
+
+# Input features
+X = df.drop("Outcome", axis=1)
+
+# Target/output column
+y = df["Outcome"]
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Scale the features
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+
+CELL 3 - Train KNN, predict and evaluate
+
+# Create KNN model with 5 neighbours
+model = KNeighborsClassifier(n_neighbors=5)
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict test data
+pred = model.predict(X_test)
+
+# Calculate accuracy
+acc = accuracy_score(y_test, pred)
+
+# Display evaluation results
+print("Confusion Matrix:", confusion_matrix(y_test, pred))
+print("Accuracy:", acc)
+print("Error Rate:", 1 - acc)
+print("Precision:", precision_score(y_test, pred))
+print("Recall:", recall_score(y_test, pred))
+
+
+IMPORTANT:
+- Keep diabetes.csv in the same folder as the notebook.
+- The target column must be named Outcome.
+- Actual metric values depend on the dataset and its contents.
+
+
+============================================================
+PRACTICAL 3: UBER FARE PREDICTION
+Linear Regression + Random Forest
+Suggested notebook filename: Uber_Fare_Prediction.ipynb
+Dataset required: uber.csv
+Target column: fare_amount
+============================================================
+
+CELL 1 - Import libraries and load the dataset
+
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import r2_score, mean_squared_error
+
+# Load dataset and remove rows containing missing values
+df = pd.read_csv("uber.csv").dropna()
+
+# Keep only rows with positive fare amount
+df = df[df.fare_amount > 0]
+
+# Display first five rows
+df.head()
+
+
+CELL 2 - Remove fare outliers using IQR
+
+# Calculate first and third quartiles
+q1 = df.fare_amount.quantile(0.25)
+q3 = df.fare_amount.quantile(0.75)
+
+# Calculate interquartile range
+iqr = q3 - q1
+
+# Keep fare values within the IQR limits
+df = df[
+    (df.fare_amount >= q1 - 1.5 * iqr) &
+    (df.fare_amount <= q3 + 1.5 * iqr)
+]
+
+
+CELL 3 - Select features and target, display correlation
+
+# Input features
+X = df[[
+    "pickup_longitude",
+    "pickup_latitude",
+    "dropoff_longitude",
+    "dropoff_latitude",
+    "passenger_count"
+]]
+
+# Target variable
+y = df["fare_amount"]
+
+# Display correlation between numeric columns
+print(df.select_dtypes("number").corr())
+
+
+CELL 4 - Split data, train both models and evaluate
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create Linear Regression and Random Forest models
+models = [
+    LinearRegression(),
+    RandomForestRegressor(n_estimators=50, random_state=42)
+]
+
+# Train and evaluate each model
+for m in models:
+    m.fit(X_train, y_train)
+    pred = m.predict(X_test)
+
+    print(type(m).__name__)
+    print("R2:", r2_score(y_test, pred))
+    print("RMSE:", np.sqrt(mean_squared_error(y_test, pred)))
+
+
+IMPORTANT:
+- Keep uber.csv in the same folder as the notebook.
+- The dataset must contain the columns used above.
+- R2: higher is generally better.
+- RMSE: lower is generally better.
+- Results depend on the dataset and its contents.
+
+
+============================================================
+PRACTICAL 4: BANK CHURN - NEURAL NETWORK
+Suggested notebook filename: Bank_Churn_Neural_Network.ipynb
+Dataset required: Churn_Modelling.csv
+Target column: Exited
+============================================================
+
+CELL 1 - Import libraries and load the dataset
+
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Load bank churn dataset
+df = pd.read_csv("Churn_Modelling.csv")
+
+# Display first five rows
+df.head()
+
+
+CELL 2 - Remove unnecessary columns and encode categorical data
+
+# Remove columns that are not used as model features
+df = df.drop(["RowNumber", "CustomerId", "Surname"], axis=1)
+
+# Convert categorical columns into numeric columns
+df = pd.get_dummies(df, drop_first=True)
+
+
+CELL 3 - Separate features and target, split and scale
+
+# Input features
+X = df.drop("Exited", axis=1)
+
+# Target/output column
+y = df["Exited"]
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Scale the features
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+
+CELL 4 - Create, train and evaluate the neural network
+
+# Create a neural network with two hidden layers
+model = MLPClassifier(
+    hidden_layer_sizes=(64, 32),
+    max_iter=300,
+    early_stopping=True,
+    random_state=42
+)
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict test data
+pred = model.predict(X_test)
+
+# Display evaluation results
+print("Accuracy:", accuracy_score(y_test, pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, pred))
+
+
+IMPORTANT:
+- Keep Churn_Modelling.csv in the same folder as the notebook.
+- The target column must be named Exited.
+- The code uses categorical encoding, feature scaling, two hidden layers
+  and early stopping, as described in the revision material.
+
+
+============================================================
+PRACTICAL 5: K-MEANS - SALES DATASET + ELBOW METHOD
+Suggested notebook filename: KMeans_Sales.ipynb
+Dataset required: sales_data_sample.csv
+============================================================
+
+CELL 1 - Import libraries and load the dataset
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# Load sales dataset
+df = pd.read_csv("sales_data_sample.csv", encoding="latin1")
+
+# Display first five rows
+df.head()
+
+
+CELL 2 - Select features and scale the data
+
+# Select the required sales-related columns
+X = df[["QUANTITYORDERED", "PRICEEACH", "SALES", "MSRP"]]
+
+# Standardize the selected features
+X = StandardScaler().fit_transform(X)
+
+
+CELL 3 - Apply Elbow Method and plot WCSS
+
+# Store WCSS values for different cluster counts
+wcss = []
+
+# Try cluster counts from 1 to 10
+for k in range(1, 11):
+    m = KMeans(n_clusters=k, random_state=42, n_init=10)
+    m.fit(X)
+    wcss.append(m.inertia_)
+
+# Plot the Elbow graph
+plt.plot(range(1, 11), wcss, marker="o")
+plt.xlabel("Clusters")
+plt.ylabel("WCSS")
+plt.show()
+
+
+CELL 4 - Apply K-Means with selected K and display clusters
+
+# Choose K from the elbow graph (3 is an example)
+m = KMeans(n_clusters=3, random_state=42, n_init=10)
+
+# Assign a cluster to every row
+df["Cluster"] = m.fit_predict(X)
+
+# Display sales and their assigned cluster
+print(df[["SALES", "Cluster"]].head())
+
+
+IMPORTANT:
+- Keep sales_data_sample.csv in the same folder as the notebook.
+- The selected columns must exist in the CSV file.
+- The revision code uses K=3 as an example. If the elbow graph suggests
+  another value, change n_clusters accordingly.
+- WCSS means Within-Cluster Sum of Squares.
+
+
+============================================================
+OPTIONAL SETUP CELL - INSTALL REQUIRED LIBRARIES
+============================================================
+
+Run this only if the libraries are not installed in your Jupyter environment.
+
+%pip install pandas numpy matplotlib scikit-learn
+
+
+============================================================
+DATASET AND FILE CHECKLIST
+============================================================
+
+1. Gradient Descent
+   Notebook: Gradient_Descent.ipynb
+   Dataset: Not required
+
+2. KNN - Diabetes
+   Notebook: KNN_Diabetes.ipynb
+   CSV file: diabetes.csv
+   Target: Outcome
+
+3. Uber Fare Prediction
+   Notebook: Uber_Fare_Prediction.ipynb
+   CSV file: uber.csv
+   Target: fare_amount
+
+4. Bank Churn - Neural Network
+   Notebook: Bank_Churn_Neural_Network.ipynb
+   CSV file: Churn_Modelling.csv
+   Target: Exited
+
+5. K-Means - Sales
+   Notebook: KMeans_Sales.ipynb
+   CSV file: sales_data_sample.csv
+   Columns: QUANTITYORDERED, PRICEEACH, SALES, MSRP
+
+Suggested GitHub folder structure:
+
+ML-Practicals/
+    ML_Practical_Codes.txt
+    Gradient_Descent.ipynb
+    KNN_Diabetes.ipynb
+    Uber_Fare_Prediction.ipynb
+    Bank_Churn_Neural_Network.ipynb
+    KMeans_Sales.ipynb
+    datasets/
+        diabetes.csv
+        uber.csv
+        Churn_Modelling.csv
+        sales_data_sample.csv
+
+Do not upload datasets unless you have permission to redistribute them.
+The text file contains the complete code and cell-by-cell instructions;
+the separate .ipynb files are optional if you want executable notebooks.
