@@ -1,0 +1,268 @@
+LP-III PRACTICAL EXAM REVISION
+DESIGN AND ANALYSIS OF ALGORITHMS (DAA)
+Five Python Practical Programs
+============================================================
+
+NOTE:
+- These programs are written in Python 3 and can be copied into separate
+  .py files or run in a Jupyter Notebook.
+- Comments are included to explain the important steps.
+- Input and output prompts are kept simple for practical-exam use.
+- The Fractional Knapsack and 0/1 Knapsack indentation errors from the
+  supplied code have been corrected.
+- In the N-Queens program, enter the first queen's column using 1 to N.
+
+
+============================================================
+PRACTICAL 1: FIBONACCI SERIES (ITERATIVE AND RECURSIVE)
+============================================================
+
+OBJECTIVE:
+To generate the Fibonacci series using non-recursive (iterative) and
+recursive methods and compare their time and space complexities.
+
+PROGRAM:
+
+# Recursive function to calculate the nth Fibonacci number
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+
+# Read the number of terms
+n = int(input("Enter number of terms: "))
+
+# Non-recursive (iterative) method
+print("Non-Recursive Fibonacci:")
+a, b = 0, 1
+
+for _ in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+
+# Recursive method
+print("\nRecursive Fibonacci:")
+
+for i in range(n):
+    print(fib(i), end=" ")
+
+# Display time and space complexities
+print("\n\nComplexities:")
+print("Non-Recursive Time Complexity: O(n)")
+print("Non-Recursive Space Complexity: O(1)")
+print("Recursive Time Complexity: O(2^n)")
+print("Recursive Space Complexity: O(n)")
+
+
+============================================================
+PRACTICAL 2: FRACTIONAL KNAPSACK USING GREEDY METHOD
+============================================================
+
+OBJECTIVE:
+To find the maximum profit for a knapsack of limited capacity using
+the Greedy Fractional Knapsack algorithm.
+
+PROGRAM:
+
+# Read the number of items and knapsack capacity
+n = int(input("Enter the number of items: "))
+capacity = float(input("Enter the maximum capacity: "))
+
+items = []
+
+# Read profit and weight of each item
+for i in range(n):
+    profit = float(input("Enter profit: "))
+    weight = float(input("Enter weight: "))
+
+    # Store profit-to-weight ratio, profit and weight
+    items.append((profit / weight, profit, weight))
+
+# Sort items in descending order of profit-to-weight ratio
+items.sort(reverse=True)
+
+total_profit = 0
+
+# Select items according to the highest ratio first
+for ratio, profit, weight in items:
+
+    if capacity <= 0:
+        break
+
+    # Take the whole item or the fraction that fits
+    take = min(weight, capacity)
+
+    total_profit += profit * (take / weight)
+    capacity -= take
+
+print("Maximum profit:", total_profit)
+
+
+============================================================
+PRACTICAL 3: HUFFMAN CODING
+============================================================
+
+OBJECTIVE:
+To generate Huffman codes for given characters and frequencies using
+a Greedy approach and a Min Heap.
+
+PROGRAM:
+
+import heapq
+
+# Function to build the Huffman tree and print codes
+def huffman(chars, freq):
+
+    # Create a min heap of (frequency, unique_id, node)
+    heap = [(f, i, ch) for i, (ch, f) in
+            enumerate(zip(chars, freq))]
+
+    heapq.heapify(heap)
+    k = len(heap)
+
+    # Combine the two nodes with the smallest frequencies
+    while len(heap) > 1:
+        f1, _, a = heapq.heappop(heap)
+        f2, _, b = heapq.heappop(heap)
+
+        # Create a parent node with the combined frequency
+        heapq.heappush(heap, (f1 + f2, k, (a, b)))
+        k += 1
+
+    # Display the Huffman codes by traversing the tree
+    def show(node, code=""):
+        if isinstance(node, str):
+            print(node, ":", code)
+        else:
+            show(node[0], code + "0")
+            show(node[1], code + "1")
+
+    # Handle the case of only one character
+    if len(heap) == 1:
+        show(heap[0][2], "0")
+
+
+# Read characters and their frequencies
+n = int(input("Enter number of characters: "))
+
+chars = []
+freq = []
+
+for i in range(n):
+    ch = input("Enter character: ")
+    f = int(input("Enter frequency: "))
+
+    chars.append(ch)
+    freq.append(f)
+
+# Generate and display Huffman codes
+if n > 0:
+    huffman(chars, freq)
+else:
+    print("Please enter at least one character.")
+
+
+============================================================
+PRACTICAL 4: N-QUEENS PROBLEM USING BACKTRACKING
+============================================================
+
+OBJECTIVE:
+To solve the N-Queens problem using Backtracking by placing N queens
+on an N x N chessboard so that no two queens attack each other.
+
+PROGRAM:
+
+# Read the size of the chessboard
+n = int(input("Enter the value of N: "))
+
+# Read the first queen's column (1-based input)
+first = int(input("Enter column for first queen (1 to N): ")) - 1
+
+# Store the column position of the queen in each row
+cols = []
+
+# Check whether the first queen's column is valid
+if n <= 0 or first < 0 or first >= n:
+    print("Invalid input.")
+else:
+    cols.append(first)
+
+    # Check whether a queen can be safely placed
+    def safe(row, col):
+        for r, c in enumerate(cols):
+            # Check same column and diagonal attacks
+            if c == col or abs(c - col) == abs(row - r):
+                return False
+        return True
+
+    # Solve the problem using backtracking
+    def solve(row):
+        # All queens have been placed
+        if row == n:
+            return True
+
+        # Try every column in the current row
+        for col in range(n):
+            if safe(row, col):
+                cols.append(col)
+
+                if solve(row + 1):
+                    return True
+
+                # Backtrack if this placement does not work
+                cols.pop()
+
+        return False
+
+    # The first queen is already placed in row 0
+    if solve(1):
+        print("Final N-Queens Matrix:")
+
+        # Print the chessboard: 1 represents a queen, 0 an empty cell
+        for c in cols:
+            print([int(j == c) for j in range(n)])
+    else:
+        print("No solution exists for this first-queen position.")
+
+
+============================================================
+PRACTICAL 5: 0/1 KNAPSACK USING DYNAMIC PROGRAMMING
+============================================================
+
+OBJECTIVE:
+To find the maximum profit in the 0/1 Knapsack problem using Dynamic
+Programming. Each item can either be selected completely or not selected.
+
+PROGRAM:
+
+# Read the number of items and knapsack capacity
+n = int(input("Enter number of items: "))
+capacity = int(input("Enter capacity: "))
+
+# dp[c] stores the maximum profit for capacity c
+dp = [0] * (capacity + 1)
+
+# Process each item
+for i in range(n):
+    p = int(input("Enter profit: "))
+    w = int(input("Enter weight: "))
+
+    # Traverse backwards so each item is used only once
+    for c in range(capacity, w - 1, -1):
+        dp[c] = max(dp[c], p + dp[c - w])
+
+# Display the maximum achievable profit
+print("Maximum profit:", dp[capacity])
+
+
+============================================================
+END OF LP-III DAA PRACTICAL REVISION
+============================================================
+
+QUICK REVISION:
+1. Fibonacci Series             - Iterative and Recursion
+2. Fractional Knapsack          - Greedy Method
+3. Huffman Coding                - Greedy Method / Min Heap
+4. N-Queens                      - Backtracking
+5. 0/1 Knapsack                  - Dynamic Programming
