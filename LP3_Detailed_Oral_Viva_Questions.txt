@@ -1,0 +1,565 @@
+SPPU LP-III - DETAILED ORAL / VIVA QUESTION BANK
+=================================================
+DAA (5) | BCT (4) | MACHINE LEARNING (5)
+
+Prepared for revision of the practical codes covered.
+Answers are written in short, speakable language.
+
+NOTE:
+- These are likely practice questions, not a prediction of the exact viva.
+- Learn the meaning of your own code, not only the answers.
+- Dataset-dependent ML metrics must be obtained by running the code.
+- The Bank contract prepared here updates an internal balance mapping;
+  it does not transfer real Ether.
+- The Employee contract stores one employee record.
+- N-Queens first queen's column input is zero-based.
+- MetaMask practical is a wallet workflow, not a Solidity code file.
+
+CONTENTS
+--------
+PART A: DAA - Fibonacci, Huffman, Fractional Knapsack, 0/1 Knapsack,
+        N-Queens.
+PART B: BCT - Bank, Student, Employee, MetaMask.
+PART C: ML - Gradient Descent, KNN Diabetes, Uber Fare, Bank Churn,
+        K-Means Sales.
+PART D: Common Python/tool questions.
+PART E: Ubuntu commands for Python files.
+
+
+
+================================================================
+DAA - GENERAL
+================================================================
+
+Q1. What is an algorithm?
+A. A finite sequence of steps to solve a problem.
+Q2. What is time complexity?
+A. How running time grows as input size grows.
+Q3. What is space complexity?
+A. How much memory an algorithm needs.
+Q4. What is Big-O?
+A. A notation commonly used to express an upper-bound growth rate.
+Q5. What is recursion?
+A. A function calling itself to solve a smaller instance.
+Q6. What is a base condition?
+A. The stopping condition of recursion.
+Q7. What is greedy method?
+A. Choosing the best local option at each step.
+Q8. What is dynamic programming?
+A. Solving subproblems and storing results to avoid repeated work.
+Q9. What is backtracking?
+A. Trying a choice and undoing it if it cannot lead to a solution.
+
+
+================================================================
+1. FIBONACCI - RECURSIVE AND ITERATIVE
+================================================================
+
+Theory: Fibonacci starts with 0 and 1; each later term is the sum of
+the previous two. The iterative code uses a loop; the recursive code
+calls fib(n-1) and fib(n-2).
+
+Q1. First Fibonacci numbers? A. 0, 1, 1, 2, 3, 5, 8...
+Q2. Base condition? A. n <= 1, return n.
+Q3. Why is a base condition needed? A. To stop recursive calls.
+Q4. Iteration vs recursion? A. Loop repetition vs function self-calls.
+Q5. What does a,b=b,a+b do? A. Updates both Fibonacci variables together.
+Q6. Iterative time complexity? A. O(n).
+Q7. Iterative auxiliary space? A. O(1).
+Q8. Naive recursive time? A. O(2^n) upper-bound estimate.
+Q9. Recursive stack space? A. O(n).
+Q10. Which is faster here? A. Iteration, because it avoids repeated work.
+Q11. What does int(input()) do? A. Reads user input and converts it to integer.
+Q12. Why print(end=" ")? A. Prints values on one line separated by spaces.
+
+
+================================================================
+2. HUFFMAN ENCODING - GREEDY
+================================================================
+
+Theory: Huffman is a lossless compression method. It creates variable-
+length binary codes using character frequencies. Frequent characters
+generally get shorter codes. The program uses a min-heap, repeatedly
+combines the two smallest frequencies, builds a tree and traverses it.
+
+Q1. What is Huffman coding? A. Lossless frequency-based data compression.
+Q2. Which design method? A. Greedy.
+Q3. Why greedy? A. It repeatedly combines the two least frequent nodes.
+Q4. What is a min-heap? A. A heap with the smallest item at its root.
+Q5. What is heapq? A. Python's heap/priority-queue module.
+Q6. heappush()? A. Inserts an item into the heap.
+Q7. heappop()? A. Removes and returns the smallest item.
+Q8. Why define __lt__()? A. To compare Node objects by frequency.
+Q9. What is a leaf node? A. A node with no children; it represents a character.
+Q10. Why append 0 and 1? A. They represent left and right tree branches.
+Q11. What is prefix-free? A. No codeword is the prefix of another.
+Q12. Why useful? A. It permits unambiguous decoding.
+Q13. Time complexity? A. O(n log n).
+Q14. Space complexity? A. O(n).
+Q15. What if there is one character? A. The prepared code assigns code "0".
+Q16. Is Huffman lossy? A. No, it is lossless.
+
+
+================================================================
+3. FRACTIONAL KNAPSACK - GREEDY
+================================================================
+
+Theory: Select items to maximize profit without exceeding capacity.
+Fractions of items are allowed. Sort by profit/weight in descending
+order and take the highest ratio first.
+
+Q1. Which method? A. Greedy.
+Q2. Profit ratio? A. Profit divided by weight.
+Q3. Why sort by ratio? A. To maximize profit per unit weight.
+Q4. Can an item be split? A. Yes, fractions are allowed.
+Q5. What does min(weight, capacity) do? A. Takes the whole item or
+   only the fraction that fits.
+Q6. Why must weight be positive? A. Ratio calculation divides by weight.
+Q7. Time complexity? A. O(n log n), mainly sorting.
+Q8. Space complexity? A. O(n) for the item list.
+Q9. Sample: profits 60,100,120; weights 10,20,30; capacity 50?
+   A. Maximum profit 240.0.
+Q10. Why 240? A. Take first two fully (160), then 20/30 of third (80).
+Q11. Does greedy ratio always solve 0/1 knapsack optimally?
+   A. No; the ratio greedy solution is optimal for fractional knapsack.
+
+
+================================================================
+4. 0/1 KNAPSACK - DYNAMIC PROGRAMMING
+================================================================
+
+Theory: Each item is either fully selected or rejected. No fractions.
+Our simplified code stores dp[c], the best profit for capacity c.
+It processes capacities backwards so one item cannot be reused.
+
+Q1. What does 0/1 mean? A. Select (1) or reject (0).
+Q2. Which technique? A. Dynamic Programming.
+Q3. Can we take a fraction? A. No.
+Q4. What does dp[c] mean? A. Best profit for capacity c so far.
+Q5. Why use max()? A. To choose the better of include and exclude.
+Q6. Why loop backwards? A. To ensure each item is used at most once.
+Q7. What does range(W,w-1,-1) do? A. Visits capacities W down to w.
+Q8. Time complexity? A. O(n x W).
+Q9. Space complexity of this 1-D version? A. O(W).
+Q10. Why use 1-D DP? A. It reduces space versus a 2-D table.
+Q11. Sample weights 10,20,30; profits 60,100,120; W=50?
+   A. Maximum profit 220.
+Q12. Why differs from fractional result 240? A. Fractions are not allowed.
+
+
+================================================================
+5. N-QUEENS - BACKTRACKING
+================================================================
+
+Theory: Place N queens on an N x N chessboard so no two attack each
+other. Our code places one queen per row, checks columns and diagonals,
+and removes a placement when it leads to a dead end.
+
+Q1. Which technique? A. Backtracking.
+Q2. How does a queen attack? A. Along row, column and diagonals.
+Q3. Why one queen per row? A. It prevents row conflicts by construction.
+Q4. What does cols[r] store? A. The column of the queen in row r.
+Q5. What does safe() check? A. Same column and diagonal conflicts.
+Q6. Explain abs(c-col) != row-r. A. Same diagonal occurs when absolute
+   row difference equals absolute column difference.
+Q7. Base condition? A. row == n means all queens are placed.
+Q8. What does cols.pop() do? A. Removes the last placement to backtrack.
+Q9. Is first column zero-based? A. Yes, valid values are 0 to N-1.
+Q10. Common time upper bound? A. O(N!).
+Q11. Auxiliary space? A. O(N) for queen positions and recursion.
+Q12. What if no solution for fixed first queen? A. Print no solution.
+
+
+================================================================
+BCT - GENERAL
+================================================================
+
+Q1. What is blockchain? A. A distributed ledger of linked blocks.
+Q2. What is a smart contract? A. A program deployed on a blockchain.
+Q3. What is Solidity? A. A language for writing smart contracts.
+Q4. What is Ethereum? A. A blockchain platform supporting smart contracts.
+Q5. What is Remix IDE? A. Browser-based Solidity coding, compiling and deployment IDE.
+Q6. What is gas? A. A measure of computational work on the network.
+Q7. What is a wallet address? A. A public identifier for a blockchain account.
+Q8. What is a testnet? A. A network used to test apps and transactions.
+Q9. What is EVM? A. Ethereum Virtual Machine, the smart-contract runtime.
+Q10. What is a transaction? A. A signed request that may change blockchain state.
+
+
+================================================================
+6. BANK ACCOUNT SMART CONTRACT
+================================================================
+
+Theory: bankexample uses mapping(address => uint256) to store an
+internal balance per caller. createAccount sets it to zero; deposit
+adds an amount; withdraw checks positive amount and sufficient balance;
+getBalance reads the caller's balance.
+
+IMPORTANT LIMITATION: This prepared contract updates an internal
+mapping only. deposit() is not payable and withdraw() does not send
+Ether. It is a simulated ledger, not a real Ether bank. Calling
+createAccount() again resets the caller's stored balance to zero.
+
+Q1. What is mapping? A. Key-value storage; here address maps to balance.
+Q2. What is uint256? A. An unsigned 256-bit integer.
+Q3. What is msg.sender? A. The address calling the current function.
+Q4. What does createAccount do? A. Sets caller's mapping balance to zero.
+Q5. What does deposit do? A. Checks amount > 0 and adds it to balance.
+Q6. What does withdraw do? A. Checks positive amount and sufficient
+   balance, then subtracts it.
+Q7. Why require()? A. Enforces conditions; failure reverts execution.
+Q8. public vs private? A. public allows external access; private
+   restricts direct access to the contract itself.
+Q9. What does view mean? A. Reads state without modifying it.
+Q10. Does deposit transfer Ether? A. No, it only updates a number.
+Q11. Does withdraw transfer Ether? A. No, it only subtracts a number.
+Q12. What if withdraw amount exceeds balance? A. require fails.
+Q13. What if createAccount is called twice? A. It resets balance to zero.
+Q14. What is SPDX MIT? A. Source-code license identifier comment.
+Q15. What does pragma solidity ^0.8.0 mean? A. Compiler version range.
+
+
+================================================================
+7. STUDENT SMART CONTRACT - STRUCT, ARRAY, RECEIVE, FALLBACK
+================================================================
+
+Theory: Student struct contains rollno, name and marks. A dynamic
+array stores student records. addStudent appends a record; getStudent
+reads a record by index. receive handles empty-calldata Ether receipt;
+payable fallback handles unmatched calls and can receive Ether.
+
+Q1. What is struct? A. User-defined type grouping related fields.
+Q2. What fields are in Student? A. rollno, name and marks.
+Q3. What is a dynamic array? A. An array whose length can grow.
+Q4. What does push() do? A. Adds an element to the end of the array.
+Q5. What does addStudent do? A. Creates and appends a student record.
+Q6. What does getStudent(i) do? A. Returns the record at index i.
+Q7. What is the first array index? A. 0.
+Q8. What if index does not exist? A. The call reverts out-of-bounds.
+Q9. What is memory? A. Temporary data storage during function execution.
+Q10. What is storage? A. Persistent contract data on blockchain.
+Q11. What is receive()? A. External payable function for Ether with
+    empty calldata.
+Q12. What is fallback()? A. Special function for unmatched calls.
+Q13. Difference receive and fallback? A. receive handles empty calldata;
+    fallback handles unmatched calls.
+Q14. Why payable? A. It permits the function to receive Ether.
+Q15. Can both exist? A. Yes.
+Q16. Does getStudent modify data? A. No, it is view.
+Q17. Sample call? A. addStudent(1,"Anu",90), then getStudent(0).
+Q18. Does code validate marks 0-100? A. No, not in the prepared version.
+
+
+================================================================
+8. EMPLOYEE DETAILS SMART CONTRACT
+================================================================
+
+Theory: EmployeeData defines Employee with id, name, salary and
+joiningDate. One Employee variable emp stores one record.
+setEmployee writes the record; getEmployee returns it.
+
+Q1. What is a structure? A. A user-defined type grouping related fields.
+Q2. Which fields are stored? A. id, name, salary, joiningDate.
+Q3. What does setEmployee do? A. Stores supplied employee details.
+Q4. What does getEmployee do? A. Returns the stored employee details.
+Q5. Why is getEmployee view? A. It reads state but does not change it.
+Q6. Why joiningDate is string? A. The prepared code stores date as text.
+Q7. Does it store multiple employees? A. No, only one emp variable.
+Q8. What if setEmployee is called again? A. The record is overwritten.
+Q9. Sample call? A. setEmployee(1,"Anu",50000,"2026-12-12").
+Q10. Does setEmployee consume gas? A. Yes, as a state-changing transaction.
+Q11. Does a normal view call need an on-chain transaction? A. No.
+
+
+================================================================
+9. METAMASK WALLET AND TRANSFER
+================================================================
+
+Theory: MetaMask is a wallet interface for managing accounts and
+interacting with Ethereum-compatible networks. The practical creates
+accounts, selects a test network, obtains test ETH, sends a transfer
+and checks its transaction in a blockchain explorer.
+
+Q1. What is MetaMask? A. A wallet used to manage accounts and connect
+   to blockchain applications.
+Q2. What is a public address? A. An address others can use to send assets.
+Q3. What is a private key? A. A secret key authorizing transactions.
+Q4. What is Secret Recovery Phrase? A. Words used to recover wallet access.
+Q5. Should it be shared? A. Never.
+Q6. What is Sepolia? A. Ethereum test network for development/testing.
+Q7. What is test ETH? A. Test token with no real monetary value.
+Q8. What is a faucet? A. Service distributing test tokens.
+Q9. What is transaction hash? A. Unique transaction identifier.
+Q10. What is Etherscan? A. Blockchain explorer; use Sepolia explorer for
+    Sepolia transactions.
+Q11. Transaction fee formula? A. Gas Used x Gas Price.
+Q12. Gas limit vs gas used? A. Maximum allowed gas vs actual consumed gas.
+Q13. What if a transaction fails? A. State changes revert, but gas may
+    still be consumed.
+Q14. Basic transfer steps? A. Select test network/account, Send, enter
+    recipient address and amount, review fee, confirm, inspect transaction.
+Q15. Is test ETH real money? A. No.
+
+
+================================================================
+ML - GENERAL
+================================================================
+
+Q1. What is Machine Learning? A. Systems learn patterns from data to
+   make predictions or decisions.
+Q2. What is a dataset? A. A collection of data.
+Q3. What are features? A. Input variables used for prediction.
+Q4. What is target? A. The output the model is trained to predict.
+Q5. What is training data? A. Data used to fit the model.
+Q6. What is test data? A. Data used to evaluate the fitted model.
+Q7. Supervised learning? A. Learning from labeled examples.
+Q8. Unsupervised learning? A. Finding patterns without target labels.
+Q9. Classification? A. Predicting a class/category.
+Q10. Regression? A. Predicting a continuous number.
+Q11. Clustering? A. Grouping similar observations.
+Q12. Overfitting? A. Model fits training data too closely and generalizes poorly.
+Q13. Underfitting? A. Model is too simple to learn important patterns.
+Q14. Why split data? A. To evaluate performance on unseen examples.
+Q15. What is preprocessing? A. Cleaning, encoding and transforming raw data.
+
+
+================================================================
+10. GRADIENT DESCENT
+================================================================
+
+Theory: Gradient Descent minimizes a function by updating x in the
+opposite direction of its derivative.
+Update: x_new = x_old - learning_rate * derivative.
+Our function is f(x)=(x+3)^2; derivative is 2(x+3). Starting x=2,
+learning rate 0.1 and 100 iterations approach x=-3, y=0.
+
+Q1. What is Gradient Descent? A. Optimization algorithm minimizing a function.
+Q2. What is derivative? A. Rate of change of a function.
+Q3. What is learning rate? A. Size of each update step.
+Q4. Too high learning rate? A. May overshoot or fail to converge.
+Q5. Too low learning rate? A. Convergence may be slow.
+Q6. What is an iteration? A. One repetition of the update.
+Q7. What function? A. (x+3)^2.
+Q8. Derivative? A. 2(x+3).
+Q9. Minimum? A. x=-3, y=0.
+Q10. Starting x? A. 2.
+Q11. Learning rate? A. 0.1.
+Q12. Number of iterations? A. 100.
+Q13. Time complexity? A. O(iterations).
+Q14. Space complexity? A. O(1).
+Q15. Is Gradient Descent a classifier? A. No, it is an optimization algorithm.
+
+
+================================================================
+11. KNN - DIABETES DATASET
+================================================================
+
+Theory: K-Nearest Neighbors is supervised learning. It predicts the
+class of a new record using the labels of its nearest training records.
+Our practical uses diabetes.csv, target Outcome, K=5, train/test split,
+StandardScaler, and confusion matrix, accuracy, error, precision, recall.
+
+Q1. What is KNN? A. Predicts using the nearest labeled examples.
+Q2. Supervised or unsupervised? A. Supervised.
+Q3. Classification or regression? A. Both possible; our code classifies.
+Q4. What is K? A. Number of neighbors; our K is 5.
+Q5. What is Euclidean distance? A. Straight-line distance between points.
+Q6. Why scale features? A. Distance should not be dominated by large-range features.
+Q7. What is StandardScaler? A. Scales features using mean and standard deviation.
+Q8. Why fit_transform on training data? A. Learn scaling values and transform it.
+Q9. Why transform test data only? A. Apply training scaling without test-data leakage.
+Q10. What does train_test_split do? A. Splits data into train and test sets.
+Q11. test_size=0.2? A. 20% test and 80% train.
+Q12. random_state=42? A. Reproducible random split.
+Q13. model.fit()? A. Fits/stores training examples for KNN.
+Q14. model.predict()? A. Predicts classes for test inputs.
+Q15. What is confusion matrix? A. Table of actual vs predicted classes.
+Q16. TP? A. Actual positive predicted positive.
+Q17. TN? A. Actual negative predicted negative.
+Q18. FP? A. Actual negative predicted positive.
+Q19. FN? A. Actual positive predicted negative.
+Q20. Accuracy? A. (TP+TN)/(TP+TN+FP+FN).
+Q21. Error rate? A. 1-accuracy.
+Q22. Precision? A. TP/(TP+FP).
+Q23. Recall? A. TP/(TP+FN).
+Q24. Dataset and target? A. diabetes.csv and Outcome.
+Q25. Brute-force query cost? A. Roughly O(n x d) per query.
+Q26. What if CSV is missing? A. FileNotFoundError; correct the file path.
+
+
+================================================================
+12. UBER FARE PREDICTION - REGRESSION
+================================================================
+
+Theory: Predicts continuous fare_amount using pickup/drop-off longitude
+and latitude and passenger_count. The code cleans missing rows, keeps
+positive fares, removes fare outliers with IQR, splits data, trains
+LinearRegression and RandomForestRegressor, and reports R2 and RMSE.
+
+Q1. Classification or regression? A. Regression.
+Q2. Target? A. fare_amount.
+Q3. Linear Regression? A. Models a linear relationship with a continuous target.
+Q4. Random Forest Regressor? A. Combines multiple decision trees for regression.
+Q5. Ensemble? A. Combines multiple models.
+Q6. What does dropna do? A. Removes rows with missing values.
+Q7. Why keep positive fares? A. Non-positive fares are excluded by this practical.
+Q8. What is outlier? A. An unusually extreme value.
+Q9. What is IQR? A. Q3-Q1.
+Q10. Q1 and Q3? A. 25th and 75th percentiles.
+Q11. IQR limits? A. Q1-1.5*IQR and Q3+1.5*IQR.
+Q12. Correlation? A. Strength and direction of relationship between variables.
+Q13. X and y? A. X inputs; y is target fare_amount.
+Q14. R2? A. How well model explains target variation; higher generally better.
+Q15. RMSE? A. Root mean squared prediction error in target units; lower better.
+Q16. n_estimators=50? A. 50 trees in Random Forest.
+Q17. Dataset? A. uber.csv.
+Q18. Why compare two models? A. To compare their predictive performance.
+Q19. Can exact metrics be known without running data? A. No.
+
+
+================================================================
+13. BANK CHURN - NEURAL NETWORK
+================================================================
+
+Theory: Predicts whether a bank customer exits. Target is Exited.
+The code removes identifier columns, encodes categorical columns with
+get_dummies, splits and scales data, then trains an MLPClassifier with
+hidden layers (64,32), max_iter=300 and early_stopping=True.
+
+Q1. What is churn? A. Customer leaving a service/company.
+Q2. Target column? A. Exited.
+Q3. Exited=1? A. Customer left; 0 means did not leave.
+Q4. What is neural network? A. Model of connected computational units arranged in layers.
+Q5. What is MLP? A. Multi-Layer Perceptron, a feed-forward neural network.
+Q6. Input layer? A. Receives input features.
+Q7. Hidden layer? A. Learns patterns/representations.
+Q8. Output layer? A. Produces prediction.
+Q9. Hidden layer sizes? A. 64 and 32 units.
+Q10. What is epoch? A. One pass through training data.
+Q11. max_iter=300? A. Maximum optimizer iterations; not necessarily exactly 300 epochs.
+Q12. Early stopping? A. Stops if validation performance stops improving.
+Q13. Why remove RowNumber, CustomerId, Surname? A. Identifier/name columns
+    are not intended as predictive input features in this practical.
+Q14. get_dummies? A. Converts categories into numeric indicator columns.
+Q15. drop_first=True? A. Drops first category indicator for each encoded field.
+Q16. Why scale? A. Helps neural-network optimization with comparable feature scales.
+Q17. Accuracy? A. Fraction of predictions that are correct.
+Q18. Confusion matrix? A. Counts actual vs predicted classes.
+Q19. Dataset? A. Churn_Modelling.csv.
+Q20. Overfitting? A. Strong training performance but poor unseen-data performance.
+
+
+================================================================
+14. K-MEANS - SALES AND ELBOW METHOD
+================================================================
+
+Theory: K-Means is unsupervised clustering. It groups similar sales
+records into K clusters using QUANTITYORDERED, PRICEEACH, SALES and
+MSRP. Features are scaled. The code tries K=1..10, records WCSS
+(inertia), plots the elbow graph, then fits K=3 as an example.
+
+Q1. What is K-Means? A. Unsupervised algorithm grouping data into K clusters.
+Q2. What is clustering? A. Grouping similar data points.
+Q3. What does K mean? A. Number of clusters.
+Q4. What is centroid? A. Mean center of a cluster.
+Q5. Main steps? A. Initialize centroids, assign points, update centroids,
+   repeat until convergence.
+Q6. What is Elbow Method? A. Plot WCSS against K and choose a bend/elbow.
+Q7. What is WCSS? A. Within-Cluster Sum of Squares.
+Q8. What is inertia_? A. Scikit-learn's within-cluster sum of squared distances.
+Q9. Why WCSS decreases as K increases? A. More clusters let points be
+   closer to their assigned centers.
+Q10. Why not always choose largest K? A. Too many clusters may overfit
+    the grouping and reduce usefulness.
+Q11. Why scale features? A. Prevent large-range features dominating distance.
+Q12. Why StandardScaler? A. Standardizes features to comparable scales.
+Q13. What does n_clusters=3 mean? A. Ask model to form 3 clusters.
+Q14. random_state=42? A. Reproducible initialization.
+Q15. n_init=10? A. Run 10 initializations and keep best inertia result.
+Q16. fit_predict()? A. Fit the model and return cluster labels.
+Q17. Dataset? A. sales_data_sample.csv.
+Q18. Columns? A. QUANTITYORDERED, PRICEEACH, SALES, MSRP.
+Q19. Does K-Means need target labels? A. No.
+Q20. KNN vs K-Means? A. KNN supervised prediction; K-Means unsupervised clustering.
+
+
+================================================================
+COMMON PYTHON / TOOL QUESTIONS
+================================================================
+
+Q1. What is Python? A. High-level general-purpose programming language.
+Q2. What is a variable? A. A name referring to a value.
+Q3. What is a list? A. Ordered, mutable collection.
+Q4. What is a tuple? A. Ordered, immutable collection.
+Q5. What is a function? A. Reusable block of code.
+Q6. What does def do? A. Defines a function.
+Q7. What does return do? A. Sends a result back from a function.
+Q8. What does import do? A. Makes module functionality available.
+Q9. What is pandas? A. Data manipulation and analysis library.
+Q10. What is NumPy? A. Numerical computing library.
+Q11. What is scikit-learn? A. Machine Learning algorithms and preprocessing library.
+Q12. What is Matplotlib? A. Plotting/visualization library.
+Q13. What is CSV? A. Comma-separated values text format.
+Q14. pd.read_csv()? A. Reads a CSV into a pandas DataFrame.
+Q15. What is DataFrame? A. Two-dimensional labeled tabular data.
+Q16. df.head()? A. Shows first five rows by default.
+Q17. axis=1 in drop()? A. Operates on columns.
+Q18. What is compiler? A. Translates source code into another form.
+Q19. What is EVM? A. Runtime environment for Ethereum smart contracts.
+Q20. What is a call vs transaction? A. Call reads state; transaction can change state.
+
+
+================================================================
+UBUNTU PYTHON COMMANDS
+================================================================
+
+Open Terminal: Ctrl + Alt + T
+Check Python: python3 --version
+Update packages: sudo apt update
+Install Python: sudo apt install python3
+Create folder: mkdir DAA-Practicals
+Enter folder: cd DAA-Practicals
+Show current folder: pwd
+List files: ls
+Create/edit file: nano fibonacci.py
+Save in Nano: Ctrl+O, Enter
+Exit Nano: Ctrl+X
+Run code: python3 fibonacci.py
+Display file: cat fibonacci.py
+Clear terminal: clear
+Go one folder back: cd ..
+
+Example:
+mkdir DAA-Practicals
+cd DAA-Practicals
+nano nqueens.py
+python3 nqueens.py
+
+Optional virtual environment for installing packages:
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install package_name
+
+The basic DAA Python programs in this set use built-in Python and do
+not need external package installation.
+
+
+LAST-MINUTE MEMORY MAP
+----------------------
+Fibonacci: loop + recursive function + base case.
+Huffman: min-heap + combine two smallest frequencies.
+Fractional Knapsack: sort profit/weight; fractions allowed.
+0/1 Knapsack: DP; take or leave each whole item.
+N-Queens: safe check + place + backtrack.
+Bank: mapping + msg.sender + require.
+Student: struct + dynamic array + receive + fallback.
+Employee: struct + setter + getter.
+MetaMask: wallet + testnet + transfer + transaction fee.
+Gradient Descent: x = x - learning rate x derivative.
+KNN: nearest neighbors + scaling + classification metrics.
+Uber: regression + IQR + R2 + RMSE.
+Bank Churn: encoding + scaling + MLP + early stopping.
+K-Means: clustering + centroid + elbow + WCSS.
+
+END OF QUESTION BANK
+====================
